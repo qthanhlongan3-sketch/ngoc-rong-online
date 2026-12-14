@@ -16,11 +16,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v4
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Configure local server
+        run: |
+          cp core/src/main/resources/secrets.properties.example core/src/main/resources/secrets.properties
 
       - name: Build APK
         run: |
@@ -32,4 +35,3 @@ jobs:
         with:
           name: Game-APK
           path: android/build/outputs/apk/debug/*.apk
-          
